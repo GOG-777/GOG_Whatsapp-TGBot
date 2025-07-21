@@ -1,3 +1,2 @@
-2025/07/21-22:14:24.228 2518 Reusing MANIFEST C:\Users\HP\Music\WHATSAPP\whatsapp-bot\.wwebjs_auth\session\Default\Service Worker\Database/MANIFEST-000001
-2025/07/21-22:14:24.229 2518 Recovering log #3
-2025/07/21-22:14:24.229 2518 Reusing old log C:\Users\HP\Music\WHATSAPP\whatsapp-bot\.wwebjs_auth\session\Default\Service Worker\Database/000003.log 
+2025/07/22-00:27:35.412 c80 Creating DB C:\Users\HP\Music\WHATSAPP\whatsapp-bot\.wwebjs_auth\session\Default\Service Worker\Database since it was missing.
+2025/07/22-00:27:35.429 c80 Reusing MANIFEST C:\Users\HP\Music\WHATSAPP\whatsapp-bot\.wwebjs_auth\session\Default\Service Worker\Database/MANIFEST-000001
