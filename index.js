@@ -1,6 +1,7 @@
 // === index.js ===
 const fs = require('fs-extra');
 const { Client, LocalAuth } = require('whatsapp-web.js');
+
 const qrcode = require('qrcode-terminal');
 const TelegramBot = require('node-telegram-bot-api');
 // Event listeners control- event emitter
@@ -31,8 +32,13 @@ function sendTelegramMessage(text) {
 
 // === WhatsApp Client Setup ===
 const client = new Client({
-    authStrategy: new LocalAuth()
+  authStrategy: new LocalAuth(),
+  puppeteer: {
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox']
+  }
 });
+
 
 // === Allowed Group IDs ===
 const allowedGroups = new Set([
