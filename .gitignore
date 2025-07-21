@@ -1,2 +1,12 @@
-.env
+# Node packages
 node_modules/
+
+# Environment variables
+.env
+
+# VS Code project settings (optional)
+.vscode/
+
+# OS/system files
+.DS_Store
+Thumbs.db
