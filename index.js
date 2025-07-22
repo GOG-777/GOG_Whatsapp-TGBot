@@ -15,6 +15,30 @@ const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN;
 const TELEGRAM_USER_ID = process.env.TELEGRAM_USER_ID;
 const telegramBot = new TelegramBot(TELEGRAM_TOKEN, { polling: true });
 
+// === Telegram Message Queue ===
+const messageQueue = [];
+let isSending = false;
+
+function sendMessageThrottled(chatId, message) {
+  messageQueue.push({ chatId, message });
+  processQueue();
+}
+
+function processQueue() {
+  if (isSending || messageQueue.length === 0) return;
+
+  isSending = true;
+  const { chatId, message } = messageQueue.shift();
+
+  sendMessageThrottled(chatId, message).catch(console.error);
+
+  setTimeout(() => {
+    isSending = false;
+    processQueue();
+  }, 1000); // ⏱️ 1 second delay between messages
+}
+
+
 function escapeMarkdown(text) {
     return text
         .replace(/_/g, '\\_')
@@ -501,12 +525,12 @@ telegramBot.onText(/^\/reply (\d+)\s+([\s\S]+)/m, (msg, match) => {
         const entry = feedbackStore[id];
         if (entry) {
             client.sendMessage(entry.from, `💬 Reply from Genius:\n${replyText}`);
-            telegramBot.sendMessage(chatId, `✅ Sent to WhatsApp user #${id}.`);
+            sendMessageThrottled(chatId, `✅ Sent to WhatsApp user #${id}.`);
         } else {
-            telegramBot.sendMessage(chatId, "❌ No message found for that ID.");
+            sendMessageThrottled(chatId, "❌ No message found for that ID.");
         }
     } else {
-        telegramBot.sendMessage(chatId, "⚠️ You're not authorized to use this bot.");
+        sendMessageThrottled(chatId, "⚠️ You're not authorized to use this bot.");
     }
 });
 
@@ -521,11 +545,11 @@ telegramBot.onText(/^\/pm (\d+)\s+([\s\S]+)/m, async (msg, match) => {
 
     try {
         await client.sendMessage(fullJid, `💬 *Message from Genius:*\n${text}`);
-        telegramBot.sendMessage(chatId, `✅ Message sent to *${number}*`, {
+        sendMessageThrottled(chatId, `✅ Message sent to *${number}*`, {
             parse_mode: 'Markdown'
         });
     } catch (err) {
-        telegramBot.sendMessage(chatId, `❌ Failed to send message to *${number}*.\n_Error:_ ${err.message}`, {
+        sendMessageThrottled(chatId, `❌ Failed to send message to *${number}*.\n_Error:_ ${err.message}`, {
             parse_mode: 'Markdown'
         });
     }
