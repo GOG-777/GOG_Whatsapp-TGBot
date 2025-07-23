@@ -579,15 +579,9 @@ ${chatName}
 
 client.initialize();
 
-// === Keep-alive Server ===
-const express = require("express");
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-app.get("/", (req, res) => {
-    res.send("GeniusBot is alive! 🔥");
-});
-
-app.listen(PORT, () => {
-    console.log(`Keep-alive server running on port ${PORT}`);
-});
+// === Keep-alive server for Railway ===
+const http = require('http');
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end('GeniusBot is alive!');
+}).listen(process.env.PORT || 3000);
