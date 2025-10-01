@@ -13,6 +13,6 @@ This project connects WhatsApp groups and private chats to Telegram using [whats
 
 1. Clone the repo:
    ```bash
-   git clone https://https://github.com/GOG-777/whatsapp-bot.git
-   cd whatsapp-bot
+   git clone https://github.com/GOG-777/GOG_Whatsapp-TGBot.git
+   cd GOG_Whatsapp-TGBot
    ```
