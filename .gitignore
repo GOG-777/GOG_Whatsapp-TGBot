@@ -1,12 +1,19 @@
-# Node packages
+# Node.js dependencies
 node_modules/
 
-# Environment variables
+# WhatsApp Web JS auth + cache (local sessions)
+.wwebjs.auth/
+.wwebjs.cache/
+
+# Env file (API keys, tokens, secrets)
 .env
 
-# VS Code project settings (optional)
-.vscode/
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# OS/system files
+# OS-specific stuff
 .DS_Store
 Thumbs.db
